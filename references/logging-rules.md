@@ -53,6 +53,12 @@ Recommended entry shape:
 - retrieval_slice_used: yes
 - forgotten_element_action: pressure reminder for missing brother line
 - project_anti_ai_profile: applied, no update
+- acceptance (only when the profile defines a multi-source acceptance; one line per source, "not done" when skipped):
+  - hard_floor: lint B question_period x2, both false positives
+  - human_band: 3 metrics out (connectives low, "着" high, clause spread low); read, not changed
+  - blind_reading: not done
+  - detectors: not done
+  - readers: not published
 - authenticity_pass_level: medium
 - post_authenticity_mini_recheck_ran: yes
 - marathon_mode: no

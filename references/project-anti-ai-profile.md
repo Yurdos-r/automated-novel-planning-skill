@@ -78,6 +78,18 @@ Use this compact structure for a project profile:
   - required_human_pressure:
   - hard_failures:
 
+## Prose Risks And Evidence（optional; add once the project has measured data）
+- evidence_sources: detector segments / human-corpus band / external rule sets / blind or reader judgments / author mandate
+- grading: rule (two or more sources, or author mandate) / reference (one source) / to-verify (sources conflict, or only a band deviation)
+- rules:
+- references:
+- to_verify:
+
+## Multi-Source Acceptance（optional）
+- principle: a revision counts as an improvement only when at least two sources improve and none clearly worsens; a detector score alone never decides
+- sources: hard floor (lint issues, banned shells) / human band (lint `human_band`) / blind reading / detectors (more than one, consistent across versions) / reader data after publishing
+- record: one `acceptance` entry per finalized chapter in the writing log
+
 ## Scoring
 - target_range:
 - hard_blocker_threshold:

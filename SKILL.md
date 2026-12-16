@@ -34,6 +34,10 @@ Default language is simplified Chinese unless the user explicitly asks otherwise
 - Do not use chapter titles as spoiler summaries, empty riddles, or labels detached from chapter pressure.
 - Do not answer a request for full project audit, whole-book review, phase review, or "全面审查" with only a single-chapter review or state-health check. Use `full-project-audit.md`.
 - After every accepted chapter, update dynamic state and required structural files before moving on.
+- Treat every carryover item in `08-dynamic-state.md` ("must cover", reveals, names, objects, who knows what) as a claim to verify, not an instruction to copy: check each one against the source chapter's actual text before it enters the control card. When the source contradicts 08, follow the source and repair 08 in the same writeback.
+- After a new session or a context compaction, the first chapter must reload the step-7 execution references and the step-19 review protocol from disk. Do not run those steps from memory or from a summary.
+- Every control card uses the full template in `chapter-control-card.md`, every section present and filled. Do not shorten the card from chapter to chapter; a field that truly does not apply says why.
+- Canon writeback waits for the judge gate (step 20) when the project defines one: the command judges first, then the manual judges the user runs; every judge must pass. A detector such as Tencent Zhuque runs only when the user asks for it, between the gate and writeback.
 
 ## Standard Files
 
@@ -160,22 +164,23 @@ For every chapter:
 2. Read required project files: `00`, `02`, `03`, `05`, `06`, `07`, `08`, `09`, any local mechanics calibration file, and any local anti-AI profile when style or authenticity risk is active.
 3. Read the previous accepted chapter manuscript, especially its final scene, object state, body distance, emotional temperature, unresolved location, and social position.
 4. Read the previous chapter's matching control card.
-5. Read every accepted source chapter required by callbacks, quoted dialogue, recurring objects, payoff scenes, repeated events, relationship bridges, foreshadow returns, or direct continuity.
+5. Read every accepted source chapter required by callbacks, quoted dialogue, recurring objects, payoff scenes, repeated events, relationship bridges, foreshadow returns, or direct continuity. For each carryover item in `08-dynamic-state.md`, find the chapter it comes from and check it against the original text (first mention of a name, what a character already knows, exact quoted lines, money and objects); record the check in the control card's `retrieval_slice_targets`.
 6. If source chapters are unclear, build a retrieval slice first, name the source chapters, and read those accepted manuscripts before generating the control card.
-7. Load selected style modules and execution references for this chapter.
+7. Load selected style modules and execution references for this chapter. After a new session or a context compaction, read them from disk again for the first chapter (at least `chapter-architecture-rules.md`, `chapter-control-card.md`, `pre-landing-gates.md`, `authenticity-and-de-ai-pass.md`, and the selected style modules).
 8. Scan for setting conflicts, character drift, relationship breaks, forgotten debts, cold lines, dropped foreshadowing, unsupported payoffs, mechanics drift, trope convenience, social-pressure loss, paragraph-mode drift, jargon drift, and project-specific AI-flavor risks.
-9. Generate and persist the chapter control card in `control-cards/`.
+9. Generate and persist the chapter control card in `control-cards/`, using the full template in `chapter-control-card.md` with every section.
 10. If chapter titles are active, generate `3-5` candidate titles, choose a working title, and record it in the card and roadmap.
 11. Draft from the control card. Use scene or pressure-unit drafting when control needs to be tighter.
 12. Run the chapter benchmark check.
 13. If the benchmark check fails, apply rewrite escalation before accepting the chapter.
-14. Run the authenticity pass. Apply the project anti-AI profile first when it exists, then remove generic AI habits, false depth, abstract summaries, over-professionalized diction, and reader-hostile jargon; finally restore concrete detail, rhythm variation, speaker distinction, and project voice.
+14. Run the authenticity pass. When the project anti-AI profile defines a blind review, first save the pre-pass draft as `drafts/<chapter-file-stem>-draft.md` so the review can compare it with the landed chapter. Apply the project anti-AI profile first when it exists, then remove generic AI habits, false depth, abstract summaries, over-professionalized diction, and reader-hostile jargon; finally restore concrete detail, rhythm variation, speaker distinction, and project voice.
 15. Run a post-authenticity mini recheck for continuity facts, character voice, relationship pressure, hook/closure integrity, paragraph mode, readability, necessary terminology, and approved type texture.
 16. Run pre-landing gates. Use `scripts/chapter_lint.py` when available.
 17. Save the accepted manuscript into `chapters/` only after active gates pass.
 18. If titled chapters are active, run the final title-fit check and rename files if the chapter center moved.
-19. Run formal single-chapter review with [chapter-review-protocol.md](references/chapter-review-protocol.md).
-20. Only after review passes, or after the user explicitly accepts the risk, update `08-dynamic-state.md`, affected canon files, roadmap, foreshadow ledger, control cards, and `logs/writing-log.md`.
+19. Run formal single-chapter review with [chapter-review-protocol.md](references/chapter-review-protocol.md). After a new session or a context compaction, read the protocol from disk again before the first review.
+20. When the project anti-AI profile defines a judge gate, run it after the formal review passes: `scripts/blind_review.py gate --project <project> --chapter chapters/<file>`. Every command judge reads the whole chapter (previous chapter as context) and answers 通过 / 基本通过 / 打回. When the command judges all pass, the gate waits (exit 3) for the manual judges in `judges.json`: give the user `manual-<judge>.md` and wait until the user runs that judge and saves the reply to `replies/<judge>.txt`; then run `blind_review.py gate-tally <packet>`. The gate passes (exit 0) only when every judge, command and manual, answers 通过 or 基本通过 with no must-fix item. Verify each must-fix item against the source text before revising. If any judge answers 打回 or lists a must-fix item, revise the chapter by those items (save the landed version under `drafts/superseded/` first), rerun pre-landing gates, the formal review and the gate; do not write back. Suggestions on a passing verdict are recorded and may be left. On the third 打回 in a row, stop and apply rewrite escalation step 3 with the user. The pairwise `make/run/tally` comparison stays available for experiments; it is not the gate.
+21. Only after the formal review and the judge gate pass with every judge (command and manual) (and, when the user asked for one, the detector check), or after the user explicitly accepts the risk, update `08-dynamic-state.md`, affected canon files, roadmap, foreshadow ledger, control cards, and `logs/writing-log.md`.
 
 ## Rewrite Escalation
 
